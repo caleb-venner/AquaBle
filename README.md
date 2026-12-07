@@ -1,25 +1,21 @@
 # AquaBle
 
-**Home Assistant integration for Chihiros aquarium devices (LED lights and dosing pumps) via Bluetooth Low Energy.**
+Home Assistant integration for Chihiros aquarium LED lights and dosing pumps over Bluetooth Low Energy.
 
-AquaBle is built on a robust, **stateless functional architecture**. Rather than attempting to force autonomous aquarium ecosystems into standard Home Assistant "on/off" switches, AquaBle treats your equipment as "set and forget" configuration targets. You can monitor equipment telemetry via real-time sensors, manage lighting and dosing routines visually via custom Lovelace cards, and push complex schedules directly to the hardware using Home Assistant Automations and Scripts.
-
----
+Chihiros lights and dosing pumps run their own schedules on internal microcontrollers rather than behaving like simple on/off switches. AquaBle stores schedules in Home Assistant as the source of truth, pushes them to the hardware over BLE, exposes telemetry as standard sensors, and includes custom Lovelace cards for managing schedules, dosing, and manual control.
 
 *Based on [Chihiros LED Control](https://github.com/TheMicDiet/chihiros-led-control) by Michael Dietrich.*
 
----
-
 ## Features
 
-- **Native HA Bluetooth**: Utilises Home Assistant's native Bluetooth stack, ESPHome Bluetooth Proxies, and local Bluetooth adapters with automated reconnects.
-- **Interactive 24-Hour Ramp Curves**: Custom SVG curve visualiser showing sunrise, peak hold, sunset, and moonlight transitions with live time tracking.
-- **Visual Schedule Management**: Add, click-to-edit, and delete individual light schedule slots or clear schedules directly from dashboard cards.
-- **Light Sync**: Keep several lights of the same model in step by mirroring one master light's schedules and commands to the others.
-- **Autonomous Doser Scheduling**: Configure per-head targets, execution times, and weekday recurrence directly to the pump microcontroller.
-- **4-Head Doser Monitoring**: Real-time progress bars showing volume dosed today versus daily target, per-head active toggles, and manual quick-dosing buttons.
-- **Zero-Poll Local Interpolation**: Real-time channel brightness sensors calculated locally without battery or Bluetooth bandwidth drain.
-- **Automatic Dashboard Card Registration**: Dashboard cards register automatically upon integration installation.
+- **Native HA Bluetooth:** Uses Home Assistant's Bluetooth stack, local adapters, and ESPHome Bluetooth proxies with automatic reconnects.
+- **24-hour ramp curves:** Custom SVG chart showing sunrise, peak hold, sunset, and moonlight transitions with a current-time marker.
+- **Visual schedule management:** Add, edit, and delete individual light schedule slots directly from the dashboard card.
+- **Light sync:** Mirror one master light's schedules and commands to other lights of the same model.
+- **Doser scheduling:** Configure per-head targets, run times, and active weekdays directly on the pump microcontroller.
+- **4-head doser monitoring:** Daily dosed volume vs target progress bars, per-head schedule toggles, and manual dosing controls.
+- **Local brightness interpolation:** Real-time per-channel brightness sensors computed locally every second without polling over Bluetooth.
+- **Automatic card registration:** Both Lovelace dashboard cards are registered automatically when the integration is installed.
 
 ---
 
@@ -37,7 +33,7 @@ AquaBle is built on a robust, **stateless functional architecture**. Rather than
 
 ## Custom Dashboard Cards
 
-AquaBle includes two purpose-built Lovelace dashboard cards designed to replace the official app experience.
+AquaBle includes two Lovelace dashboard cards so you do not need the vendor app for day-to-day control.
 
 | Overview | Edit Dose-head |
 | --- | --- |
@@ -45,11 +41,11 @@ AquaBle includes two purpose-built Lovelace dashboard cards designed to replace 
 
 ### 1. Dosing Pump Card (`aquable-doser-card`)
 
-A 4-head peristaltic pump dashboard featuring:
-- **Live Progress Grid**: 4-head monitoring grid displaying daily dosed volume vs target volume with animated progress bars and percentage completion badges.
-- **Per-Head Schedule Toggles**: Quickly enable or disable scheduled execution for any individual pump head.
-- **Instant Manual Dosing**: One-tap quick dosing triggers (`+1.0 mL`, `+5.0 mL`, or custom volume inputs) with confirmation feedback.
-- **Head Schedule Configuration**: Tabbed configuration editor for daily dose volume targets, schedule run times (`HH:MM`), and active weekday filters.
+Controls and monitors a 4-head dosing pump:
+- Daily dosed volume vs target volume for each head, with progress bars and completion percentages.
+- Per-head toggles to enable or disable scheduled dosing.
+- Manual dosing buttons (`+1.0 mL`, `+5.0 mL`, or a custom volume) with confirmation.
+- Per-head schedule editor for daily target volume, run time (`HH:MM`), and active weekdays.
 
 | Add Schedule | Edit Schedule | Manual Control |
 | --- | --- | --- | 
@@ -57,12 +53,12 @@ A 4-head peristaltic pump dashboard featuring:
 
 ### 2. Light Schedule & Control Card (`aquable-light-card`)
 
-A comprehensive 24-hour lighting controller featuring:
-- **Interactive 24-Hour Ramp Profile**: Dynamic SVG curve rendering real-time brightness curves across all colour channels (Red, Green, Blue, White) with an animated time-of-day indicator marker line.
-- **Configured Schedule Manager**: Visual list of active schedule slots displaying start/end times, ramp-up durations, active weekdays, and channel percentage pills.
-- **Click-to-Edit & Delete**: Click any configured schedule card to enter edit mode, modify parameters, or delete individual schedule slots from hardware memory.
-- **Schedule Timing & Peak Sliders**: Configure dawn/dusk hours, ramp duration (0–120 min), active weekday pills, and per-channel peak intensity sliders (0–100%).
-- **Manual Mode & Power Control**: Instant manual channel brightness sliders and one-touch mode switching (Auto, Manual, Off).
+Manages 24-hour light schedules and manual brightness:
+- SVG ramp profile across all colour channels (Red, Green, Blue, White) with a current-time marker.
+- List of active schedule slots showing start/end times, ramp durations, active weekdays, and channel percentages.
+- Click any slot to edit its parameters or delete it from device memory.
+- Controls for dawn/dusk times, ramp duration (0-120 min), active weekdays, and per-channel peak levels (0-100%).
+- Manual mode tab with per-channel sliders and mode switching (Auto, Manual, Off).
 
 ---
 
@@ -128,7 +124,7 @@ entity: sensor.chihiros_doser_head_1_dosed_today
 
 1. Open **HACS** in your Home Assistant instance.
 2. Navigate to **Integrations**.
-3. Click the **⋮** menu in the top-right corner and select **Custom repositories**.
+3. Open the top-right menu and select **Custom repositories**.
 4. Add the repository URL: `https://github.com/caleb-venner/AquaBle`
 5. Select category: **Integration** and click **Add**.
 6. Locate **AquaBle** in the integration list and click **Download**.
@@ -144,30 +140,30 @@ entity: sensor.chihiros_doser_head_1_dosed_today
 
 ## Configuration
 
-1. Navigate to **Settings** → **Devices & Services**.
-2. Home Assistant will automatically discover nearby Chihiros BLE devices within range of your host or ESPHome Bluetooth proxies.
+1. Go to **Settings > Devices & Services**.
+2. Home Assistant automatically discovers nearby Chihiros BLE devices within range of your host or ESPHome Bluetooth proxies.
 3. Click **Configure** on the discovered device card (or click **+ Add Integration**, search for **AquaBle**, and select your device).
-4. Complete the configuration wizard.
+4. Complete the setup flow.
 
 ### Light Sync (optional)
 
-If you have several lights of the same model over one tank, you can keep them in step by making one light the **master** and the others its **slaves**.
+If you have several lights of the same model over one tank, you can set one as the **master** and mirror its commands to the others (**slaves**).
 
-1. Go to **Settings** → **Devices & Services** → **AquaBle**.
+1. Go to **Settings > Devices & Services > AquaBle**.
 2. On the master light's entry, click **Configure**.
-3. Under **Synchronise with these lights**, select the lights to keep in sync, then **Submit**.
+3. Under **Synchronise with these lights**, select the lights to keep in sync, then click **Submit**.
 
-From then on, anything sent to the master is repeated on each selected light:
+Commands sent to the master are then repeated on each selected light:
 
-- adding, editing, deleting and clearing schedules (the master's stored schedules are also copied to the slaves)
+- adding, editing, deleting, and clearing schedules (the master's stored schedules are also copied to the slaves)
 - manual brightness (`aquable.light_set_manual_mode`)
 - mode changes (`aquable.light_set_mode`)
 
-**Notes:**
-- **Lights only.** Dosing pumps can't be synced and have no **Configure** option.
-- **Same model only.** Only lights of the same model as the master are offered.
-- **One direction.** Send commands to the master. Commands sent directly to a slave are not copied back to the master or to the other slaves.
-- If a slave is out of range when a command is sent, that slave is skipped and a warning is logged. The master is still updated.
+Notes:
+- Lights only: dosing pumps cannot be synced and have no **Configure** option.
+- Same model only: only lights matching the master's model are listed.
+- One-way sync: send commands to the master; commands sent directly to a slave are not copied back to the master or other slaves.
+- If a slave is out of range when a command is sent, it is skipped with a warning in the log while the master still updates.
 
 ---
 
@@ -211,51 +207,35 @@ Detailed reverse-engineering documentation for Chihiros BLE devices is maintaine
 AquaBle integrates Chihiros aquarium equipment into Home Assistant over Bluetooth Low Energy (BLE) using Nordic UART Service (NUS).
 
 ```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                        Home Assistant (Source of Truth)                      │
-│                                                                              │
-│  1. Configuration Storage (ConfigEntry Options):                             │
-│     - Stores full light auto-schedule definitions (Sunrise, Sunset, Ramp,    │
-│       Weekdays, Channel levels: R, G, B, W).                                 │
-│                                                                              │
-│  2. Real-Time Software Interpolation Engine:                                 │
-│     - Computes instantaneous brightness (0–100%) per channel locally every   │
-│       second without continuous BLE polling.                                 │
-│                                                                              │
-│  3. Custom Dashboard Cards (Lovelace):                                       │
-│     - aquable-light-card: 24h interactive ramp curve visualiser & editor.    │
-│     - aquable-doser-card: 4-head doser progress, targets, & manual dosing.   │
-│                                                                              │
-│  4. Hardware Command Dispatch & Telemetry Verification (5-Min Poll):         │
-│     - Sends binary UART frames (auto-schedules, manual levels, manual dose). │
-│     - Verifies device clock and hardware curve synchronisation (0xFE / 0x1E).│
-└──────────────────────────────────────┬───────────────────────────────────────┘
-                                       │
++------------------------------------------------------------------------------+
+|                        Home Assistant (Source of Truth)                      |
+|                                                                              |
+|  1. ConfigEntry Options: stores light schedule definitions.                  |
+|  2. Local Interpolation: computes live channel brightness every second.      |
+|  3. Lovelace Cards: aquable-light-card and aquable-doser-card.               |
+|  4. BLE Dispatch & 5-Min Poll: sends UART frames and checks telemetry        |
+|     (0xFE / 0x1E) and device clock sync.                                     |
++--------------------------------------+---------------------------------------+
+                                       |
                                    BLE / NUS
-                                       ▼
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                            Device Hardware (Microcontroller)                 │
-│  - Light: Executes compiled keyframe ramp points via PWM.                    │
-│  - Doser: Tracks daily volume dispensed, schedule times, and lifetime totals.│
-└──────────────────────────────────────────────────────────────────────────────┘
+                                       v
++------------------------------------------------------------------------------+
+|                            Device Hardware (Microcontroller)                 |
+|  - Light: runs stored keyframe ramp points via PWM.                          |
+|  - Doser: tracks daily dosed volume, schedule times, and lifetime totals.    |
++------------------------------------------------------------------------------+
 ```
-
-> **Protocol Details:** For low-level binary UART framing, command mode tables, XOR checksum algorithms, and packet captures, refer to [BLE_Protocol.md](BLE_Protocol.md).
 
 ---
 
 ## Support & Issues
 
-For issues, questions, or feature requests:
-- [GitHub Issues](https://github.com/caleb-venner/AquaBle/issues)
-- [Discussions & Documentation](https://github.com/caleb-venner/AquaBle)
+For bugs, questions, or feature requests, open an issue on [GitHub Issues](https://github.com/caleb-venner/AquaBle/issues).
 
 ## Legal Notice
 
-This project is not affiliated with, endorsed by, or approved by Chihiros Aquatic Studio or Shanghai Ogino Biotechnology Co., Ltd. This is an independent, open-source software project developed through reverse engineering and community contributions.
+This project is not affiliated with, endorsed by, or approved by Chihiros Aquatic Studio or Shanghai Ogino Biotechnology Co., Ltd. It is an independent open-source project developed through reverse engineering and community contributions.
 
-## License
+## Licence
 
-MIT License - see [LICENSE](LICENSE) file for details.
-
-*Based on [Chihiros LED Control](https://github.com/TheMicDiet/chihiros-led-control) by Michael Dietrich.*
+MIT Licence - see [LICENSE](LICENSE) for details.
