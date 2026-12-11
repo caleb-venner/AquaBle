@@ -5,7 +5,7 @@
  * and triggering manual dosing on Chihiros Dosing Pumps.
  */
 
-import { LitElement } from "https://unpkg.com/lit-element@2.4.0/lit-element.js?module";
+import { LitElement } from "./lit-element.js";
 import { DOMAIN, DOSER_SERVICES, DEFAULT_HEAD_NAMES } from "./constants.js";
 import { doserCardStyles } from "./doser-card-styles.js";
 import { renderDoserCard } from "./doser-card-render.js";

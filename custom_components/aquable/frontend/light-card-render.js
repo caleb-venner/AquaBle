@@ -1,4 +1,4 @@
-import { html } from "https://unpkg.com/lit-element@2.4.0/lit-element.js?module";
+import { html } from "./lit-element.js";
 import { CHANNEL_COLORS, WEEKDAYS } from "./constants.js";
 
 /**

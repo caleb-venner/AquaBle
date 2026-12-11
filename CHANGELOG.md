@@ -4,6 +4,13 @@ All notable changes to AquaBle are documented here.
 
 ---
 
+## [Unreleased]
+
+**Fix:**
+- **Cards no longer need internet access.** The light and doser cards imported Lit from `unpkg.com` at runtime, so on a network that can reach Home Assistant but not the CDN (a DNS filter, an IoT VLAN, or no internet) the cards failed to register and showed a red error. Lit (lit-element 2.4.0 / lit-html 1.4.1, the same versions as before) is now bundled in `frontend/lit-element.js` and served by Home Assistant. Rebuild it with `scripts/bundle-lit.sh`.
+
+---
+
 ## [v4.1.0] — 2026-11-15
 
 **Light master/slave sync, decimal doser targets, and schedule fixes.**
