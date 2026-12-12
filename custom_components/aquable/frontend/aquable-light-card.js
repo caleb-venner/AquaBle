@@ -5,7 +5,7 @@
  * brightness for Chihiros LED lights via AquaBle.
  */
 
-import { LitElement } from "https://unpkg.com/lit-element@2.4.0/lit-element.js?module";
+import { LitElement } from "./lit-element.js";
 import { DOMAIN, SERVICES } from "./constants.js";
 import { cardStyles } from "./light-card-styles.js";
 import { renderCard } from "./light-card-render.js";
